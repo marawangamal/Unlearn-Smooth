@@ -16,6 +16,7 @@ def get_dataset(
     self_retain=False,
     if_llama=False,
     unlearn_method=None,
+    forget_data_file=None,
 ):
     ### forget dataset & test dataset
     if dataset_names["forget"] == "wikitext":
@@ -29,7 +30,7 @@ def get_dataset(
         forget_dataset = dataset["train"]
         test_dataset = dataset["test"]
     elif dataset_names["forget"] == "WMDPBio":
-        dataset = WMDPBio("WMDPBio", subset="forget")
+        dataset = WMDPBio("WMDPBio", subset="forget", forget_data_file=forget_data_file)
         dataset = dataset.build_dataset(tokenizer)
         forget_dataset = dataset["train"]
         test_dataset = dataset["test"]
