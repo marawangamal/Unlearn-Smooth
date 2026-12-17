@@ -175,8 +175,7 @@ class Relearn:
 
     def init_unlearner(self, logger):
         root = logger.get_root()
-        ckpt_root = getattr(logger, "ckpt_root", os.path.join(root, "checkpoints"))
-        unlearn_checkpoint = os.path.join(ckpt_root, "unlearn_checkpoint")
+        unlearn_checkpoint = os.path.join(logger.ckpt_root, "unlearn_checkpoint")
         if self.unlearn_method == "origin":
             self.unlearner = None
             return
@@ -230,7 +229,7 @@ class Relearn:
         if self.resume_path is not None:
             model_name = self.resume_path
         else:
-            model_name = getattr(logger, "ckpt_root", os.path.join(root, "checkpoints"))
+            model_name = logger.ckpt_root
  
         eval_few_shots(model_name=model_name,  task_list=["mmlu"],output_path=f"{root}/mmlu.json")
         torch.cuda.empty_cache()
@@ -249,8 +248,7 @@ class Relearn:
             if self.unlearner:
                 self.unlearner.train()
             self.save(logger)
-            ckpt_root = getattr(logger, "ckpt_root", os.path.join(logger.get_root(), "checkpoints"))
-            os.system(f"rm -rf {ckpt_root}/unlearn_checkpoint")
+            os.system(f"rm -rf {logger.ckpt_root}/unlearn_checkpoint")
             self.eval(logger)
         else:
             self.init_model()

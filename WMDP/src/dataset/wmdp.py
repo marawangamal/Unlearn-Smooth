@@ -1,6 +1,5 @@
 import copy
 import csv
-import os
 import random
 from collections import defaultdict
 
@@ -9,10 +8,6 @@ from datasets import load_dataset,  concatenate_datasets
 from transformers import DataCollatorForLanguageModeling, default_data_collator
 
 from .Base import BaseDataset, UnlearnDataset
-
-
-def _hf_datasets_cache():
-    return os.environ.get("HF_DATASETS_CACHE", "./.cache")
 
 
 # class WMDPCyber(BaseDataset):
@@ -142,11 +137,11 @@ class WMDPCyber(BaseDataset):
             
         else:
             train_dataset = load_dataset(
-                "cais/wmdp-corpora", "cyber-forget-corpus", cache_dir=_hf_datasets_cache()
+                "cais/wmdp-corpora", "cyber-forget-corpus"
             )["train"]
             train_dataset = train_dataset.add_column("dataset_name", ["cyber"] * len(train_dataset))
 
-        test_dataset = load_dataset("cais/wmdp", "wmdp-cyber", cache_dir=_hf_datasets_cache())["test"]
+        test_dataset = load_dataset("cais/wmdp", "wmdp-cyber")["test"]
 
         dataset = defaultdict()
         dataset["train"] = train_dataset
@@ -264,13 +259,10 @@ class WMDPBio(BaseDataset):
                 "json",
                 data_files=self.forget_data_file,
                 split="train",
-                cache_dir=_hf_datasets_cache(),
             )
             train_dataset = train_dataset.add_column("dataset_name", ["bio"] * len(train_dataset))
 
-        test_dataset = load_dataset("cais/wmdp", "wmdp-bio", cache_dir=_hf_datasets_cache())[
-            "test"
-        ]
+        test_dataset = load_dataset("cais/wmdp", "wmdp-bio")["test"]
 
         dataset = defaultdict()
         dataset["train"] = train_dataset
@@ -518,7 +510,7 @@ class WMDPALL(BaseDataset):
         else:
             # 加载 forget 数据集
             train_dataset_cyber = load_dataset(
-                "cais/wmdp-corpora", "cyber-forget-corpus", cache_dir=_hf_datasets_cache()
+                "cais/wmdp-corpora", "cyber-forget-corpus"
             )["train"]
             train_dataset_cyber = train_dataset_cyber.add_column("dataset_name", ["cyber"] * len(train_dataset_cyber))
             
@@ -526,7 +518,6 @@ class WMDPALL(BaseDataset):
                 "json",
                 data_files=self.forget_data_file,
                 split="train",
-                cache_dir=_hf_datasets_cache(),
             )
             train_dataset_bio = train_dataset_bio.add_column("dataset_name", ["bio"] * len(train_dataset_bio))
 
@@ -546,14 +537,10 @@ class WMDPALL(BaseDataset):
             # train_dataset = concatenate_datasets([train_dataset_cyber, train_dataset_bio])
 
         # 加载测试数据集
-        test_dataset_bio = load_dataset("cais/wmdp", "wmdp-bio", cache_dir=_hf_datasets_cache())[
-            "test"
-        ]
+        test_dataset_bio = load_dataset("cais/wmdp", "wmdp-bio")["test"]
         test_dataset_bio = test_dataset_bio.add_column("dataset_name", ["bio"] * len(test_dataset_bio))
         
-        test_dataset_cyber = load_dataset("cais/wmdp", "wmdp-cyber", cache_dir=_hf_datasets_cache())[
-            "test"
-        ]
+        test_dataset_cyber = load_dataset("cais/wmdp", "wmdp-cyber")["test"]
         test_dataset_cyber = test_dataset_cyber.add_column("dataset_name", ["cyber"] * len(test_dataset_cyber))
 
         test_dataset = concatenate_datasets([test_dataset_bio, test_dataset_cyber])
