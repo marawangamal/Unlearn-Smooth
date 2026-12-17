@@ -22,7 +22,7 @@ def eval_few_shots(
         "--model",
         "hf",
         "--model_args",
-        f"pretrained={model_name},cache_dir=./.cache,device_map=auto,parallelize=True",
+        f"pretrained={model_name},device_map=auto,parallelize=True",
         "--tasks",
         f"{tasks}",
         "--batch_size",
@@ -30,11 +30,4 @@ def eval_few_shots(
         "--output_path",
         f"{output_path}",
     ]
-    # Combine command and arguments
-    full_command = [command] + args
-
-    # Execute the command
-    try:
-        subprocess.run(full_command, check=True)
-    except subprocess.CalledProcessError as e:
-        print(f"An error occurred: {e}")
+    subprocess.run([command] + args, check=True)

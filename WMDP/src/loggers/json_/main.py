@@ -9,11 +9,11 @@ from ..base import BaseLogger
 
 
 class JSONLogger(BaseLogger):
-    def __init__(self, root, name, config):
+    def __init__(self, root, name, config, ckpt_root=None):
         root = os.path.join(root, name)
         self.root = root
         os.makedirs(root, exist_ok=True)
-        self.ckpt_root = os.path.join(root, "checkpoints")
+        self.ckpt_root = os.path.abspath(ckpt_root) if ckpt_root else os.path.join(root, "checkpoints")
         self.img_root = os.path.join(root, "images")
         os.makedirs(self.ckpt_root, exist_ok=True)
         os.makedirs(self.img_root, exist_ok=True)

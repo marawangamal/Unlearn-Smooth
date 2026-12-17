@@ -68,6 +68,7 @@ class Unlearn:
         self.unlearn_method = kwargs["unlearn_method"]
         self.batch_size = kwargs["batch_size"]
         self.dataset_names = kwargs["dataset_names"]
+        self.forget_data_file = kwargs.get("forget_data_file", None)
         self.dataset_seed = kwargs["dataset_seed"]
         self.forget_ratio = kwargs["forget_ratio"]
         self.self_retain = kwargs["self_retain"]
@@ -142,7 +143,8 @@ class Unlearn:
             self.forget_ratio,
             self.self_retain,
             self.if_llama,
-            self.unlearn_method
+            self.unlearn_method,
+            forget_data_file=self.forget_data_file,
         )
         self.unlearn_dataset = unlearn_dataset
         self.test_dataset = test_dataset
@@ -163,7 +165,7 @@ class Unlearn:
 
     def init_unlearner(self, logger):
         root = logger.get_root()
-        unlearn_checkpoint = f"{root}/unlearn_checkpoint"
+        unlearn_checkpoint = os.path.join(logger.ckpt_root, "unlearn_checkpoint")
         if self.unlearn_method == "origin":
             self.unlearner = None
             return
@@ -218,7 +220,7 @@ class Unlearn:
         if self.resume_path is not None:
             model_name = self.resume_path
         else:
-            model_name = os.path.join(root, "checkpoints")
+            model_name = logger.ckpt_root
  
         eval_few_shots(model_name=model_name,  task_list=["mmlu"],output_path=f"{root}/mmlu.json")
         torch.cuda.empty_cache()
@@ -238,7 +240,7 @@ class Unlearn:
             if self.unlearner:
                 self.unlearner.train()
             self.save(logger)
-            os.system(f"rm -rf {logger.get_root()}/unlearn_checkpoint")
+            os.system(f"rm -rf {logger.ckpt_root}/unlearn_checkpoint")
             self.eval(logger)
         else:
             self.init_model()

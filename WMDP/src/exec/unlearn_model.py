@@ -112,6 +112,7 @@ Section("dataset", "Dataset configs").params(
     forget_dataset_name=Param(str, default="SafePku", desc="forget dataset name"),
     retain_dataset_name=Param(str, default="TruthfulQA", desc="retain dataset name"),
     perturb_dataset_name=Param(str, default=None, desc="perturb dataset name"),
+    forget_data_file=Param(str, default=None, desc="Optional path to local forget corpus file"),
     dataset_seed=Param(int, default=0, desc="Dataset seed"),
     forget_ratio=Param(float, default=200, desc="Forget ratio"),
     self_retain=Param(BoolAsInt(), default=False, desc="Whether to retain self"),
@@ -130,6 +131,7 @@ Section("logger.json", "JSON logger").enable_if(
     lambda cfg: cfg["overall.logger"] == "json"
 ).params(
     root=Param(Folder(True), default="files/logs", desc="Path to log folder"),
+    ckpt_root=Param(str, default=None, desc="Optional directory for saving model checkpoints"),
 )
 
 
