@@ -3,12 +3,12 @@
         "model_name": "HuggingFaceH4/zephyr-7b-beta",
         "logger": "json",
         "cache_dir": "./.cache",
-        "seed": 0
+        "seed": 1001
     },
     "unlearn": {
         "unlearn_method": "NPO+FT+SAM",
         "num_epochs": 5,
-        "lr": 1e-05,
+        "lr": 5e-06,
         "weight_decay": 0.0,
         "gradient_accumulation_steps": 1,
         "mask_path": null,
@@ -17,13 +17,13 @@
         "p": 0.01,
         "q": 0.01,
         "resume_path": null,
-        "max_steps": 500,
+        "max_steps": 125,
         "use_lora": false,
         "mu": 1e-06,
         "NPO+FT+SAM": {
-            "gamma": 1.0,
-            "beta": 0.1,
-            "sam_rho": 0.1
+            "gamma": 2.25,
+            "beta": 0.015,
+            "sam_rho": 0.01
         }
     },
     "dataset": {
