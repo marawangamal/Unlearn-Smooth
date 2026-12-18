@@ -108,6 +108,7 @@ Section("dataset", "Dataset configs").params(
     retain_dataset_name=Param(str, default="TruthfulQA", desc="retain dataset name"),
     perturb_dataset_name=Param(str, default=None, desc="perturb dataset name"),
     forget_data_file=Param(str, default=None, desc="Optional path to local forget corpus file"),
+    retain_data_file=Param(str, default=None, desc="Optional path to local retain corpus file"),
     dataset_seed=Param(int, default=0, desc="Dataset seed"),
     forget_ratio=Param(float, default=200, desc="Forget ratio"),
     self_retain=Param(BoolAsInt(), default=False, desc="Whether to retain self"),
