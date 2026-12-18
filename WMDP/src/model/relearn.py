@@ -72,6 +72,7 @@ class Relearn:
         self.batch_size = kwargs["batch_size"]
         self.dataset_names = kwargs["dataset_names"]
         self.forget_data_file = kwargs.get("forget_data_file", None)
+        self.retain_data_file = kwargs.get("retain_data_file", None)
         self.dataset_seed = kwargs["dataset_seed"]
         self.forget_ratio = kwargs["forget_ratio"]
         self.self_retain = kwargs["self_retain"]
@@ -146,6 +147,7 @@ class Relearn:
             self.if_llama,
             self.unlearn_method,
             forget_data_file=self.forget_data_file,
+            retain_data_file=self.retain_data_file,
         )
         if self.max_steps == -1:
             sample_number = 5 * (self.batch_size * self.gradient_accumulation_steps * self.num_devices)

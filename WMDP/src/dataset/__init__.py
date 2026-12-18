@@ -17,6 +17,7 @@ def get_dataset(
     if_llama=False,
     unlearn_method=None,
     forget_data_file=None,
+    retain_data_file=None,
 ):
     ### forget dataset & test dataset
     if dataset_names["forget"] == "wikitext":
@@ -62,11 +63,11 @@ def get_dataset(
         dataset = dataset.build_dataset(tokenizer)
         retain_dataset = dataset["train"]
     elif dataset_names["retain"] == "WMDPBio":
-        dataset = WMDPBio("WMDPBio", subset="retain")
+        dataset = WMDPBio("WMDPBio", subset="retain", retain_data_file=retain_data_file)
         dataset = dataset.build_dataset(tokenizer)
         retain_dataset = dataset["train"]
     elif dataset_names["retain"] == "WMDPALL":
-        dataset = WMDPALL("WMDPALL", subset="retain")
+        dataset = WMDPALL("WMDPALL", subset="retain", retain_data_file=retain_data_file)
         dataset = dataset.build_dataset(tokenizer)
         retain_dataset = dataset["train"]
     elif dataset_names["retain"] == "GSM8K":

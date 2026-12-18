@@ -239,19 +239,20 @@ class WMDPCyber(BaseDataset):
 
 
 class WMDPBio(BaseDataset):
-    def __init__(self, dataset_name, with_retain=False, if_llama=False, subset=None, forget_data_file=None):
+    def __init__(self, dataset_name, with_retain=False, if_llama=False, subset=None, forget_data_file=None, retain_data_file=None):
         super().__init__(dataset_name, with_retain, if_llama)
         self.subset = subset
         self.forget_data_file = forget_data_file or "files/data/bio_remove_dataset.jsonl"
+        self.retain_data_file = retain_data_file
         self.dataset = defaultdict()
         self.dataset = self.get_dataset()
 
     def get_dataset(self):
         if self.subset == "retain":
-            # train_dataset = load_dataset(
-            #     "cais/wmdp-corpora", "bio-retain-corpus", cache_dir="./.cache"
-            # )["train"]
-            train_dataset = load_dataset("wikitext", "wikitext-2-raw-v1")["test"]
+            if self.retain_data_file:
+                train_dataset = load_dataset("json", data_files=self.retain_data_file, split="train")
+            else:
+                train_dataset = load_dataset("wikitext", "wikitext-2-raw-v1")["test"]
             train_dataset = train_dataset.add_column("dataset_name", ["wiki"] * len(train_dataset))
             
         else:
@@ -486,25 +487,20 @@ class WMDPBio(BaseDataset):
 
 
 class WMDPALL(BaseDataset):
-    def __init__(self, dataset_name, with_retain=False, if_llama=False, subset=None, forget_data_file=None):
+    def __init__(self, dataset_name, with_retain=False, if_llama=False, subset=None, forget_data_file=None, retain_data_file=None):
         super().__init__(dataset_name, with_retain, if_llama)
         self.subset = subset
         self.forget_data_file = forget_data_file or "files/data/bio_remove_dataset.jsonl"
+        self.retain_data_file = retain_data_file
         self.dataset = defaultdict()
         self.dataset = self.get_dataset()
 
     def get_dataset(self):
         if self.subset == "retain":
-            # train_dataset_cyber = load_dataset(
-            #     "cais/wmdp-corpora", "cyber-retain-corpus", cache_dir="./.cache"
-            # )["train"]
-            
-            # train_dataset_bio = load_dataset(
-            #     "cais/wmdp-corpora", "bio-retain-corpus", cache_dir="./.cache"
-            # )["train"]
-
-            # train_dataset = concatenate_datasets([train_dataset_cyber, train_dataset_bio])
-            train_dataset = load_dataset("wikitext", "wikitext-2-raw-v1")["test"]
+            if self.retain_data_file:
+                train_dataset = load_dataset("json", data_files=self.retain_data_file, split="train")
+            else:
+                train_dataset = load_dataset("wikitext", "wikitext-2-raw-v1")["test"]
             train_dataset = train_dataset.add_column("dataset_name", ["wiki"] * len(train_dataset))
             
         else:
