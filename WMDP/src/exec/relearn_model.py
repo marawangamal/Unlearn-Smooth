@@ -18,6 +18,11 @@ Section("overall", "Overall configs").params(
     logger=Param(OneOf(["json", "none"]), default="none", desc="Logger to use"),
     cache_dir=Param(Folder(True), default=".cache", desc="Cache directory"),
     seed=Param(int, default=0, desc="Random seed"),
+    skip_eval=Param(
+        BoolAsInt(),
+        default=False,
+        desc="Whether to skip built-in evaluation after training",
+    ),
 )
 
 Section("unlearn", "Unlearning configs").params(

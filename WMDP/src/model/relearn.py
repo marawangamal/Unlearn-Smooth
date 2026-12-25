@@ -95,6 +95,7 @@ class Relearn:
         self.use_lora = kwargs.get("use_lora", False)
         self.if_wanda = False
         self.swa = kwargs.get("swa", False)
+        self.skip_eval = bool(kwargs.get("skip_eval", False))
 
     def init_model(self):
         print(f"Loading the checkpoint from {self.model_name}")
@@ -251,7 +252,8 @@ class Relearn:
                 self.unlearner.train()
             self.save(logger)
             os.system(f"rm -rf {logger.ckpt_root}/unlearn_checkpoint")
-            self.eval(logger)
+            if not self.skip_eval:
+                self.eval(logger)
         else:
             self.init_model()
             self.init_dataset()
